@@ -1,0 +1,45 @@
+
+---
+title: "The Relationship Between Sleep and Reaction Time"
+author: "Kamilla Joanelli"
+format: html
+---
+
+## Introduction
+
+I wanted to look at how sleep deprivation affects reaction time.
+For this analysis, I used the sleepstudy dataset.
+
+## Descriptive statistics
+
+```{r}
+library(lme4)
+data(sleepstudy)
+summary(sleepstudy)
+```
+
+## Linear regression
+
+I used linear regression to examine the relationship between 
+days of sleep restriction and reaction time.
+
+```{r}
+model <- lm(Reaction ~ Days, data = sleepstudy)
+summary(model)
+```
+
+## Visualization
+
+```{r}
+plot(sleepstudy$Days, sleepstudy$Reaction,
+     xlab = "Days",
+     ylab = "Reaction time (ms)",
+     pch = 19)
+
+abline(model, col = "blue")
+```
+
+## Conclusion
+
+Reaction times increased over the days of sleep restriction,
+suggesting that lack of sleep may slow down responses.
